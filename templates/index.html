@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if top_articles %}
+<div id="carouselTop" class="carousel slide mb-5" data-bs-ride="carousel">
+    <div class="carousel-inner rounded-4 shadow">
+        {% for art in top_articles %}
+        <div class="carousel-item {% if loop.first %}active{% endif %}">
+            <img src="{{ rubric_image(art.rubric.name, 1200, 400) }}" class="d-block w-100" style="height: 320px; object-fit: cover;" alt="{{ art.title }}">
+            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 p-3">
+                <h5>{{ art.title }}</h5>
+                <a href="{{ url_for('article_detail', id=art.id) }}" class="btn btn-sm btn-light">Читать →</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselTop" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselTop" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+</div>
+{% endif %}
+
+<h2 class="mb-4"><i class="fas fa-clock"></i> Свежие новости</h2>
+<div class="row g-4">
+    {% for art in articles %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+            <img src="{{ rubric_image(art.rubric.name) }}" class="card-img-top" style="height: 180px; object-fit: cover;" alt="{{ art.rubric.name }}">
+            <div class="card-body">
+                <span class="badge bg-primary-subtle text-primary-emphasis rounded-pill px-3 mb-2"><i class="fas fa-tag me-1"></i>{{ art.rubric.name }}</span>
+                <h5 class="card-title">{{ art.title }}</h5>
+                <p class="card-text text-muted">{{ art.content[:100] }}...</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <small><i class="fas fa-user"></i> {{ art.author.username }} <br> <i class="fas fa-calendar"></i> {{ art.published_at.strftime('%d.%m.%Y') if art.published_at else '' }}</small>
+                    <a href="{{ url_for('article_detail', id=art.id) }}" class="btn btn-sm btn-outline-primary rounded-pill">Читать →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

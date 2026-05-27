@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white text-center">
+                <h3><i class="fas fa-user-plus"></i> Регистрация</h3>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label>Логин</label>
+                        <input name="username" class="form-control" placeholder="Придумайте логин" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Пароль</label>
+                        <input name="password" type="password" class="form-control" placeholder="Пароль" required>
+                    </div>
+                    <button class="btn btn-success w-100 btn-rounded">Зарегистрироваться</button>
+                </form>
+                <hr>
+                <p class="text-center">Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

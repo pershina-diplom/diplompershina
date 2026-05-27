@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><i class="fas fa-tag"></i> {{ rubric.name }}</h2>
+<hr>
+<div class="row g-4">
+    {% for art in articles %}
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4">
+            <img src="https://source.unsplash.com/featured/600x300/?{{ rubric.name }},news" class="card-img-top rounded-top-4" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+                <h5>{{ art.title }}</h5>
+                <p>{{ art.content[:120] }}...</p>
+                <a href="{{ url_for('article_detail', id=art.id) }}" class="btn btn-sm btn-primary">Читать</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info">Нет статей в этой рубрике.</div>
+    {% endfor %}
+</div>
+{% endblock %}

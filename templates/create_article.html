@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><i class="fas fa-edit"></i> Новая статья</h2>
+<hr>
+<form method="post">
+    <div class="mb-3">
+        <label>Заголовок</label>
+        <input name="title" class="form-control" placeholder="Введите заголовок" required>
+    </div>
+    <div class="mb-3">
+        <label>Рубрика</label>
+        <select name="rubric_id" class="form-select">
+            {% for r in rubrics %}
+            <option value="{{ r.id }}">{{ r.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Текст статьи</label>
+        <textarea name="content" rows="8" class="form-control" placeholder="Напишите текст..." required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary btn-rounded"><i class="fas fa-paper-plane"></i> Отправить на модерацию</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary btn-rounded">Отмена</a>
+</form>
+{% endblock %}

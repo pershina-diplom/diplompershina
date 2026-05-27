@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <i class="fas fa-bell"></i> Мои подписки
+            </div>
+            <div class="card-body">
+                {% if my_subs %}
+                <ul class="list-group">
+                    {% for s in my_subs %}
+                    <li class="list-group-item"><i class="fas fa-rss"></i> {{ s.rubric.name }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>Вы не подписаны ни на одну рубрику.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <i class="fas fa-plus-circle"></i> Подписаться на рубрику
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <select name="rubric_id" class="form-select mb-3">
+                        {% for r in rubrics %}
+                        <option value="{{ r.id }}">{{ r.name }}</option>
+                        {% endfor %}
+                    </select>
+                    <button class="btn btn-primary w-100 btn-rounded">Подписаться</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
